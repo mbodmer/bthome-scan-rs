@@ -1533,8 +1533,8 @@ mod tests {
     // Temperature tests
     sensor_test!(
         test_temperature_sint16_factor_001,
-        0x02,             // Object ID
-        vec![0xca, 0x09], // 2506 -> 25.06°C
+        0x02,         // Object ID
+        [0xca, 0x09], // 2506 -> 25.06°C
         "temperature",
         BThomeValue::Float(25.06),
         "°C"
@@ -1542,8 +1542,8 @@ mod tests {
 
     sensor_test!(
         test_temperature_sint16_factor_01,
-        0x45,             // Object ID
-        vec![0xF6, 0x00], // 246 -> 24.6°C
+        0x45,         // Object ID
+        [0xF6, 0x00], // 246 -> 24.6°C
         "temperature",
         BThomeValue::Float(24.6),
         "°C"
@@ -1551,8 +1551,8 @@ mod tests {
 
     sensor_test!(
         test_temperature_sint8_factor_1,
-        0x57,       // Object ID
-        vec![0x17], // 23°C
+        0x57,   // Object ID
+        [0x17], // 23°C
         "temperature",
         BThomeValue::Int(23),
         "°C"
@@ -1561,8 +1561,8 @@ mod tests {
     // Humidity tests
     sensor_test!(
         test_humidity_uint16_factor_001,
-        0x03,             // Object ID
-        vec![0xbf, 0x13], // 5055 -> 50.55%
+        0x03,         // Object ID
+        [0xbf, 0x13], // 5055 -> 50.55%
         "humidity",
         BThomeValue::Float(50.55),
         "%"
@@ -1570,8 +1570,8 @@ mod tests {
 
     sensor_test!(
         test_humidity_uint8_factor_1,
-        0x2E,       // Object ID
-        vec![0x32], // 50%
+        0x2E,   // Object ID
+        [0x32], // 50%
         "humidity",
         BThomeValue::Uint(50),
         "%"
@@ -1580,8 +1580,8 @@ mod tests {
     // Pressure test
     sensor_test!(
         test_pressure,
-        0x04,                   // Object ID
-        vec![0x13, 0x8a, 0x01], // 100883 -> 1008.83 hPa
+        0x04,               // Object ID
+        [0x13, 0x8a, 0x01], // 100883 -> 1008.83 hPa
         "pressure",
         BThomeValue::Float(1008.83),
         "hPa"
@@ -1590,8 +1590,8 @@ mod tests {
     // Battery test
     sensor_test!(
         test_battery,
-        0x01,       // Object ID
-        vec![0x4e], // 78%
+        0x01,   // Object ID
+        [0x4e], // 78%
         "battery",
         BThomeValue::Uint(78),
         "%"
@@ -1600,8 +1600,8 @@ mod tests {
     // Illuminance test
     sensor_test!(
         test_illuminance,
-        0x05,                   // Object ID
-        vec![0x39, 0x30, 0x00], // 12345 -> 123.45 lux
+        0x05,               // Object ID
+        [0x39, 0x30, 0x00], // 12345 -> 123.45 lux
         "illuminance",
         BThomeValue::Float(123.45),
         "lux"
@@ -1610,8 +1610,8 @@ mod tests {
     // Binary sensor tests
     sensor_test!(
         test_binary_sensor_power_on,
-        0x10,       // Object ID
-        vec![0x01], // On
+        0x10,   // Object ID
+        [0x01], // On
         "power",
         BThomeValue::Bool(true),
         ""
@@ -1619,8 +1619,8 @@ mod tests {
 
     sensor_test!(
         test_binary_sensor_door_closed,
-        0x1A,       // Object ID
-        vec![0x00], // Closed
+        0x1A,   // Object ID
+        [0x00], // Closed
         "door",
         BThomeValue::Bool(false),
         ""
@@ -1631,8 +1631,8 @@ mod tests {
     // Acceleration test
     sensor_test!(
         test_acceleration,
-        0x51,             // Object ID
-        vec![0xe8, 0x03], // 1000 -> 1.000 m/s²
+        0x51,         // Object ID
+        [0xe8, 0x03], // 1000 -> 1.000 m/s²
         "acceleration",
         BThomeValue::Float(1.000),
         "m/s²"
@@ -1641,8 +1641,8 @@ mod tests {
     // Channel test
     sensor_test!(
         test_channel,
-        0x60,       // Object ID
-        vec![0x0A], // 10
+        0x60,   // Object ID
+        [0x0A], // 10
         "channel",
         BThomeValue::Uint(10),
         ""
@@ -1651,8 +1651,8 @@ mod tests {
     // CO2 test
     sensor_test!(
         test_co2,
-        0x12,             // Object ID
-        vec![0x58, 0x02], // 600 ppm
+        0x12,         // Object ID
+        [0x58, 0x02], // 600 ppm
         "co2",
         BThomeValue::Uint(600),
         "ppm"
@@ -1661,8 +1661,8 @@ mod tests {
     // Conductivity test
     sensor_test!(
         test_conductivity,
-        0x56,             // Object ID
-        vec![0x96, 0x00], // 150 µS/cm
+        0x56,         // Object ID
+        [0x96, 0x00], // 150 µS/cm
         "conductivity",
         BThomeValue::Uint(150),
         "µS/cm"
@@ -1671,8 +1671,8 @@ mod tests {
     // Count tests
     sensor_test!(
         test_count_uint8,
-        0x09,       // Object ID
-        vec![0x05], // 5
+        0x09,   // Object ID
+        [0x05], // 5
         "count",
         BThomeValue::Uint(5),
         ""
@@ -1680,8 +1680,8 @@ mod tests {
 
     sensor_test!(
         test_count_uint16,
-        0x3D,             // Object ID
-        vec![0xF4, 0x01], // 500
+        0x3D,         // Object ID
+        [0xF4, 0x01], // 500
         "count",
         BThomeValue::Uint(500),
         ""
@@ -1689,8 +1689,8 @@ mod tests {
 
     sensor_test!(
         test_count_uint32,
-        0x3E,                         // Object ID
-        vec![0x40, 0x42, 0x0F, 0x00], // 1000000
+        0x3E,                     // Object ID
+        [0x40, 0x42, 0x0F, 0x00], // 1000000
         "count",
         BThomeValue::Uint(1000000),
         ""
@@ -1698,8 +1698,8 @@ mod tests {
 
     sensor_test!(
         test_count_sint8,
-        0x59,       // Object ID
-        vec![0xFB], // -5
+        0x59,   // Object ID
+        [0xFB], // -5
         "count",
         BThomeValue::Int(-5),
         ""
@@ -1707,8 +1707,8 @@ mod tests {
 
     sensor_test!(
         test_count_sint16,
-        0x5A,             // Object ID
-        vec![0x0C, 0xFE], // -500
+        0x5A,         // Object ID
+        [0x0C, 0xFE], // -500
         "count",
         BThomeValue::Int(-500),
         ""
@@ -1716,8 +1716,8 @@ mod tests {
 
     sensor_test!(
         test_count_sint32,
-        0x5B,                         // Object ID
-        vec![0xC0, 0xBD, 0xF0, 0xFF], // -1000000
+        0x5B,                     // Object ID
+        [0xC0, 0xBD, 0xF0, 0xFF], // -1000000
         "count",
         BThomeValue::Int(-1000000),
         ""
@@ -1726,8 +1726,8 @@ mod tests {
     // Current tests
     sensor_test!(
         test_current_uint16,
-        0x43,             // Object ID
-        vec![0xE8, 0x03], // 1000 -> 1.000 A
+        0x43,         // Object ID
+        [0xE8, 0x03], // 1000 -> 1.000 A
         "current",
         BThomeValue::Float(1.000),
         "A"
@@ -1735,8 +1735,8 @@ mod tests {
 
     sensor_test!(
         test_current_sint16,
-        0x5D,             // Object ID
-        vec![0x18, 0xFC], // -1000 -> -1.000 A
+        0x5D,         // Object ID
+        [0x18, 0xFC], // -1000 -> -1.000 A
         "current",
         BThomeValue::Float(-1.000),
         "A"
@@ -1745,8 +1745,8 @@ mod tests {
     // Dewpoint test
     sensor_test!(
         test_dewpoint,
-        0x08,             // Object ID
-        vec![0x94, 0x01], // 404 -> 4.04°C
+        0x08,         // Object ID
+        [0x94, 0x01], // 404 -> 4.04°C
         "dewpoint",
         BThomeValue::Float(4.04),
         "°C"
@@ -1755,8 +1755,8 @@ mod tests {
     // Direction test
     sensor_test!(
         test_direction,
-        0x5E,             // Object ID
-        vec![0x68, 0x01], // 360 -> 3.60°
+        0x5E,         // Object ID
+        [0x68, 0x01], // 360 -> 3.60°
         "direction",
         BThomeValue::Float(3.60),
         "°"
@@ -1765,8 +1765,8 @@ mod tests {
     // Distance tests
     sensor_test!(
         test_distance_mm,
-        0x40,             // Object ID
-        vec![0x14, 0x00], // 20 mm
+        0x40,         // Object ID
+        [0x14, 0x00], // 20 mm
         "distance_mm",
         BThomeValue::Uint(20),
         "mm"
@@ -1774,8 +1774,8 @@ mod tests {
 
     sensor_test!(
         test_distance_m,
-        0x41,             // Object ID
-        vec![0x14, 0x00], // 20 -> 2.0 m
+        0x41,         // Object ID
+        [0x14, 0x00], // 20 -> 2.0 m
         "distance_m",
         BThomeValue::Float(2.0),
         "m"
@@ -1784,8 +1784,8 @@ mod tests {
     // Duration test
     sensor_test!(
         test_duration,
-        0x42,                   // Object ID
-        vec![0xD0, 0x07, 0x00], // 2000 -> 2.000 s
+        0x42,               // Object ID
+        [0xD0, 0x07, 0x00], // 2000 -> 2.000 s
         "duration",
         BThomeValue::Float(2.000),
         "s"
@@ -1794,8 +1794,8 @@ mod tests {
     // Energy tests
     sensor_test!(
         test_energy_uint32,
-        0x4D,                         // Object ID
-        vec![0x10, 0x27, 0x00, 0x00], // 10000 -> 10.000 Wh
+        0x4D,                     // Object ID
+        [0x10, 0x27, 0x00, 0x00], // 10000 -> 10.000 Wh
         "energy",
         BThomeValue::Float(10.000),
         "Wh"
@@ -1803,8 +1803,8 @@ mod tests {
 
     sensor_test!(
         test_energy_uint24,
-        0x0A,                   // Object ID
-        vec![0x10, 0x27, 0x00], // 10000 -> 10.000 kWh
+        0x0A,               // Object ID
+        [0x10, 0x27, 0x00], // 10000 -> 10.000 kWh
         "energy",
         BThomeValue::Float(10.000),
         "kWh"
@@ -1813,8 +1813,8 @@ mod tests {
     // Gas tests
     sensor_test!(
         test_gas_uint24,
-        0x4B,                   // Object ID
-        vec![0x0A, 0x00, 0x00], // 10 m3
+        0x4B,               // Object ID
+        [0x0A, 0x00, 0x00], // 10 m3
         "gas",
         BThomeValue::Uint(10),
         "m3"
@@ -1822,8 +1822,8 @@ mod tests {
 
     sensor_test!(
         test_gas_uint32,
-        0x4C,                         // Object ID
-        vec![0x64, 0x00, 0x00, 0x00], // 100 m3
+        0x4C,                     // Object ID
+        [0x64, 0x00, 0x00, 0x00], // 100 m3
         "gas",
         BThomeValue::Uint(100),
         "m3"
@@ -1832,8 +1832,8 @@ mod tests {
     // Gyroscope test
     sensor_test!(
         test_gyroscope,
-        0x52,             // Object ID
-        vec![0x2C, 0x01], // 300 °/s
+        0x52,         // Object ID
+        [0x2C, 0x01], // 300 °/s
         "gyroscope",
         BThomeValue::Uint(300),
         "°/s"
@@ -1842,8 +1842,8 @@ mod tests {
     // Mass tests
     sensor_test!(
         test_mass_kg,
-        0x06,             // Object ID
-        vec![0x46, 0x00], // 70 -> 0.70 kg
+        0x06,         // Object ID
+        [0x46, 0x00], // 70 -> 0.70 kg
         "mass_kg",
         BThomeValue::Float(0.70),
         "kg"
@@ -1851,8 +1851,8 @@ mod tests {
 
     sensor_test!(
         test_mass_lb,
-        0x07,             // Object ID
-        vec![0x9D, 0x00], // 157 -> 1.57 lb
+        0x07,         // Object ID
+        [0x9D, 0x00], // 157 -> 1.57 lb
         "mass_lb",
         BThomeValue::Float(1.57),
         "lb"
@@ -1861,8 +1861,8 @@ mod tests {
     // Moisture tests
     sensor_test!(
         test_moisture_uint16,
-        0x14,             // Object ID
-        vec![0xF4, 0x01], // 500 -> 5.00%
+        0x14,         // Object ID
+        [0xF4, 0x01], // 500 -> 5.00%
         "moisture",
         BThomeValue::Float(5.00),
         "%"
@@ -1870,8 +1870,8 @@ mod tests {
 
     sensor_test!(
         test_moisture_uint8,
-        0x2F,       // Object ID
-        vec![0x05], // 5%
+        0x2F,   // Object ID
+        [0x05], // 5%
         "moisture",
         BThomeValue::Uint(5),
         "%"
@@ -1880,8 +1880,8 @@ mod tests {
     // PM tests
     sensor_test!(
         test_pm25,
-        0x0D,             // Object ID
-        vec![0x14, 0x00], // 20 µg/m3
+        0x0D,         // Object ID
+        [0x14, 0x00], // 20 µg/m3
         "pm25",
         BThomeValue::Uint(20),
         "µg/m3"
@@ -1889,8 +1889,8 @@ mod tests {
 
     sensor_test!(
         test_pm10,
-        0x0E,             // Object ID
-        vec![0x28, 0x00], // 40 µg/m3
+        0x0E,         // Object ID
+        [0x28, 0x00], // 40 µg/m3
         "pm10",
         BThomeValue::Uint(40),
         "µg/m3"
@@ -1899,8 +1899,8 @@ mod tests {
     // Power tests
     sensor_test!(
         test_power_uint24,
-        0x0B,                   // Object ID
-        vec![0xE8, 0x03, 0x00], // 1000 -> 10.00 W
+        0x0B,               // Object ID
+        [0xE8, 0x03, 0x00], // 1000 -> 10.00 W
         "power",
         BThomeValue::Float(10.00),
         "W"
@@ -1908,8 +1908,8 @@ mod tests {
 
     sensor_test!(
         test_power_sint32,
-        0x5C,                         // Object ID
-        vec![0x18, 0xFC, 0xFF, 0xFF], // -1000 -> -10.00 W
+        0x5C,                     // Object ID
+        [0x18, 0xFC, 0xFF, 0xFF], // -1000 -> -10.00 W
         "power",
         BThomeValue::Float(-10.00),
         "W"
@@ -1918,8 +1918,8 @@ mod tests {
     // Precipitation test
     sensor_test!(
         test_precipitation,
-        0x5F,             // Object ID
-        vec![0x0A, 0x00], // 10 -> 1.0 mm
+        0x5F,         // Object ID
+        [0x0A, 0x00], // 10 -> 1.0 mm
         "precipitation",
         BThomeValue::Float(1.0),
         "mm"
@@ -1928,8 +1928,8 @@ mod tests {
     // Raw measurement test
     sensor_test!(
         test_raw_measurement,
-        0x54,                         // Object ID
-        vec![0x03, 0x01, 0x02, 0x03], // 3 bytes: 01 02 03
+        0x54,                     // Object ID
+        [0x03, 0x01, 0x02, 0x03], // 3 bytes: 01 02 03
         "raw",
         BThomeValue::String("010203".to_string()),
         ""
@@ -1938,8 +1938,8 @@ mod tests {
     // Rotation test
     sensor_test!(
         test_rotation,
-        0x3F,             // Object ID
-        vec![0x2C, 0x01], // 300 -> 30.0°
+        0x3F,         // Object ID
+        [0x2C, 0x01], // 300 -> 30.0°
         "rotation",
         BThomeValue::Float(30.0),
         "°"
@@ -1948,8 +1948,8 @@ mod tests {
     // Speed test
     sensor_test!(
         test_speed,
-        0x44,             // Object ID
-        vec![0x58, 0x02], // 600 -> 6.00 m/s
+        0x44,         // Object ID
+        [0x58, 0x02], // 600 -> 6.00 m/s
         "speed",
         BThomeValue::Float(6.00),
         "m/s"
@@ -1958,8 +1958,8 @@ mod tests {
     // Temperature alternate representation tests
     sensor_test!(
         test_temperature_sint8_factor_035,
-        0x58,       // Object ID
-        vec![0x05], // 5 -> 1.75°C
+        0x58,   // Object ID
+        [0x05], // 5 -> 1.75°C
         "temperature",
         BThomeValue::Float(1.75),
         "°C"
@@ -1968,8 +1968,8 @@ mod tests {
     // Text test
     sensor_test!(
         test_text,
-        0x53,                               // Object ID
-        vec![0x04, 0x74, 0x65, 0x73, 0x74], // 4 bytes: "test"
+        0x53,                           // Object ID
+        [0x04, 0x74, 0x65, 0x73, 0x74], // 4 bytes: "test"
         "text",
         BThomeValue::String("test".to_string()),
         ""
@@ -1978,8 +1978,8 @@ mod tests {
     // Timestamp test
     sensor_test!(
         test_timestamp,
-        0x50,                         // Object ID
-        vec![0x00, 0x94, 0x35, 0x77], // 2000000000 s
+        0x50,                     // Object ID
+        [0x00, 0x94, 0x35, 0x77], // 2000000000 s
         "timestamp",
         BThomeValue::Uint(2000000000),
         "s"
@@ -1988,8 +1988,8 @@ mod tests {
     // TVOC test
     sensor_test!(
         test_tvoc,
-        0x13,             // Object ID
-        vec![0x32, 0x00], // 50 µg/m3
+        0x13,         // Object ID
+        [0x32, 0x00], // 50 µg/m3
         "tvoc",
         BThomeValue::Uint(50),
         "µg/m3"
@@ -1998,8 +1998,8 @@ mod tests {
     // Voltage tests
     sensor_test!(
         test_voltage_factor_0001,
-        0x0C,             // Object ID
-        vec![0xE8, 0x03], // 1000 -> 1.000 V
+        0x0C,         // Object ID
+        [0xE8, 0x03], // 1000 -> 1.000 V
         "voltage",
         BThomeValue::Float(1.000),
         "V"
@@ -2007,8 +2007,8 @@ mod tests {
 
     sensor_test!(
         test_voltage_factor_01,
-        0x4A,             // Object ID
-        vec![0x0A, 0x00], // 10 -> 1.0 V
+        0x4A,         // Object ID
+        [0x0A, 0x00], // 10 -> 1.0 V
         "voltage",
         BThomeValue::Float(1.0),
         "V"
@@ -2017,8 +2017,8 @@ mod tests {
     // Volume tests
     sensor_test!(
         test_volume_uint32,
-        0x4E,                         // Object ID
-        vec![0x64, 0x00, 0x00, 0x00], // 100 L
+        0x4E,                     // Object ID
+        [0x64, 0x00, 0x00, 0x00], // 100 L
         "volume",
         BThomeValue::Uint(100),
         "L"
@@ -2026,8 +2026,8 @@ mod tests {
 
     sensor_test!(
         test_volume_uint16_factor_01,
-        0x47,             // Object ID
-        vec![0x64, 0x00], // 100 -> 10.0 L
+        0x47,         // Object ID
+        [0x64, 0x00], // 100 -> 10.0 L
         "volume",
         BThomeValue::Float(10.0),
         "L"
@@ -2035,8 +2035,8 @@ mod tests {
 
     sensor_test!(
         test_volume_uint16_factor_1,
-        0x48,             // Object ID
-        vec![0x64, 0x00], // 100 mL
+        0x48,         // Object ID
+        [0x64, 0x00], // 100 mL
         "volume",
         BThomeValue::Uint(100),
         "mL"
@@ -2045,8 +2045,8 @@ mod tests {
     // Volume storage test
     sensor_test!(
         test_volume_storage,
-        0x55,                         // Object ID
-        vec![0x10, 0x27, 0x00, 0x00], // 10000 L
+        0x55,                     // Object ID
+        [0x10, 0x27, 0x00, 0x00], // 10000 L
         "volume_storage",
         BThomeValue::Uint(10000),
         "L"
@@ -2055,8 +2055,8 @@ mod tests {
     // Volume flow rate test
     sensor_test!(
         test_volume_flow_rate,
-        0x49,             // Object ID
-        vec![0xE8, 0x03], // 1000 -> 1.000 m3/hr
+        0x49,         // Object ID
+        [0xE8, 0x03], // 1000 -> 1.000 m3/hr
         "volume_flow_rate",
         BThomeValue::Float(1.000),
         "m3/hr"
@@ -2065,8 +2065,8 @@ mod tests {
     // UV index test
     sensor_test!(
         test_uv_index,
-        0x46,       // Object ID
-        vec![0x0A], // 10 -> 1.0
+        0x46,   // Object ID
+        [0x0A], // 10 -> 1.0
         "uv_index",
         BThomeValue::Float(1.0),
         ""
@@ -2075,8 +2075,8 @@ mod tests {
     // Water test
     sensor_test!(
         test_water,
-        0x4F,                         // Object ID
-        vec![0x64, 0x00, 0x00, 0x00], // 100 L
+        0x4F,                     // Object ID
+        [0x64, 0x00, 0x00, 0x00], // 100 L
         "water",
         BThomeValue::Uint(100),
         "L"
@@ -2085,8 +2085,8 @@ mod tests {
     // Device Info tests
     sensor_test!(
         test_packet_id,
-        0x00,       // Object ID
-        vec![0x42], // 66
+        0x00,   // Object ID
+        [0x42], // 66
         "packet_id",
         BThomeValue::Uint(66),
         ""
@@ -2094,8 +2094,8 @@ mod tests {
 
     sensor_test!(
         test_device_type_id,
-        0xF0,             // Object ID
-        vec![0x01, 0x00], // 1
+        0xF0,         // Object ID
+        [0x01, 0x00], // 1
         "device_type_id",
         BThomeValue::Uint(1),
         ""
@@ -2104,8 +2104,8 @@ mod tests {
     // Test firmware version (major.minor.patch.build)
     sensor_test!(
         test_firmware_version_32bit,
-        0xF1,                         // Object ID
-        vec![0x04, 0x03, 0x02, 0x01], // 1.2.3.4
+        0xF1,                     // Object ID
+        [0x04, 0x03, 0x02, 0x01], // 1.2.3.4
         "firmware_version",
         BThomeValue::String("1.2.3.4".to_string()),
         ""
@@ -2114,8 +2114,8 @@ mod tests {
     // Test firmware version (major.minor.patch)
     sensor_test!(
         test_firmware_version_24bit,
-        0xF2,                   // Object ID
-        vec![0x03, 0x02, 0x01], // 1.2.3
+        0xF2,               // Object ID
+        [0x03, 0x02, 0x01], // 1.2.3
         "firmware_version",
         BThomeValue::String("1.2.3".to_string()),
         ""
@@ -2124,8 +2124,8 @@ mod tests {
     // Test for event button
     sensor_test!(
         test_event_button,
-        0x3A,       // Object ID
-        vec![0x01], // press
+        0x3A,   // Object ID
+        [0x01], // press
         "button_event",
         BThomeValue::String("press".to_string()),
         ""
@@ -2133,8 +2133,8 @@ mod tests {
 
     sensor_test!(
         test_event_dimmer,
-        0x3B,             // Object ID
-        vec![0x01, 0x02], // rotate left 2 steps
+        0x3B,         // Object ID
+        [0x01, 0x02], // rotate left 2 steps
         "dimmer_event",
         BThomeValue::String("rotate_left_2_steps".to_string()),
         ""
@@ -2144,50 +2144,50 @@ mod tests {
     // Temperature missing one byte (should be 2 bytes)
     error_test!(
         test_temperature_sint16_incomplete,
-        0x02,       // Object ID
-        vec![0xca]  // Only 1 byte, needs 2
+        0x02,   // Object ID
+        [0xca]  // Only 1 byte, needs 2
     );
 
     // Humidity missing one byte (should be 2 bytes)
     error_test!(
         test_humidity_uint16_incomplete,
-        0x03,       // Object ID
-        vec![0xbf]  // Only 1 byte, needs 2
+        0x03,   // Object ID
+        [0xbf]  // Only 1 byte, needs 2
     );
 
     // Pressure missing one byte (should be 3 bytes)
     error_test!(
         test_pressure_incomplete,
-        0x04,             // Object ID
-        vec![0x13, 0x8a]  // Only 2 bytes, needs 3
+        0x04,         // Object ID
+        [0x13, 0x8a]  // Only 2 bytes, needs 3
     );
 
     // Empty data
     error_test!(
         test_no_data,
-        0x02,   // Object ID
-        vec![]  // No data bytes
+        0x02, // Object ID
+        []    // No data bytes
     );
 
     // CO2 missing one byte (should be 2 bytes)
     error_test!(
         test_co2_incomplete,
-        0x12,       // Object ID
-        vec![0xB8]  // Only 1 byte, needs 2
+        0x12,   // Object ID
+        [0xB8]  // Only 1 byte, needs 2
     );
 
     // Power incomplete (should be 3 bytes)
     error_test!(
         test_power_incomplete,
-        0x0B,             // Object ID
-        vec![0x10, 0x27]  // Only 2 bytes, needs 3
+        0x0B,         // Object ID
+        [0x10, 0x27]  // Only 2 bytes, needs 3
     );
 
     // Water incomplete (should be 4 bytes)
     error_test!(
         test_water_incomplete,
-        0x4F,                   // Object ID
-        vec![0x64, 0x00, 0x00]  // Only 3 bytes, needs 4
+        0x4F,               // Object ID
+        [0x64, 0x00, 0x00]  // Only 3 bytes, needs 4
     );
 
     #[test]
@@ -2253,7 +2253,7 @@ mod tests {
         let result = bthome_parser(&data, None, "00:00:00:00:00:00").unwrap();
 
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, true);
+        assert!(result.is_trigger_based);
     }
 
     // Test for parsing MAC address
@@ -2433,7 +2433,7 @@ mod tests {
 
         // Assert that the result indicates encryption with failed decryption
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert!(matches!(
             result.encryption_status,
             EncryptionStatus::EncryptedFailedDecryption(_)
@@ -2474,7 +2474,7 @@ mod tests {
 
         // Assert that the result indicates successful decryption
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert_eq!(result.encryption_status, EncryptionStatus::Decrypted);
 
         // Verify there is no parse error
@@ -2513,7 +2513,7 @@ mod tests {
 
         // Assert that the result indicates encryption with no key
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert_eq!(result.encryption_status, EncryptionStatus::EncryptedNoKey);
 
         // Since no key was provided, there should be no data points
@@ -2539,7 +2539,7 @@ mod tests {
 
         // Assert that the result indicates encryption with failed decryption
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert!(matches!(
             result.encryption_status,
             EncryptionStatus::EncryptedFailedDecryption(_)
@@ -2579,7 +2579,7 @@ mod tests {
 
         // Assert that the result indicates encryption with failed decryption
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert!(matches!(
             result.encryption_status,
             EncryptionStatus::EncryptedFailedDecryption(_)
@@ -2620,7 +2620,7 @@ mod tests {
 
         // Assert that the result indicates encryption with failed decryption
         assert_eq!(result.version, 2);
-        assert_eq!(result.is_trigger_based, false);
+        assert!(!result.is_trigger_based);
         assert!(matches!(
             result.encryption_status,
             EncryptionStatus::EncryptedFailedDecryption(_)
